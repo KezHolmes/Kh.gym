@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141518">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="16-week training and meal plan">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Build to Hyrox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0f1012;--card:#1a1c1f;--ink:#f1efe9;--mute:#a19e98;--line:#2b2e32;--acc:#ff5a1f;--acc2:#ff8a5c;--ok:#4ade80;--okbg:#13301f;--hero:#141518;--heroink:#f4f1ea;--hmute:#a8a49c}
+html{background:#0f1012}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;font-weight:800}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--hero);color:var(--heroink);padding:20px 0 22px}
+.eyebrow{color:var(--hmute);font-size:15px;font-weight:600}
+.top h1{font-size:clamp(32px,8vw,46px);margin-top:2px}
+.top h1 em{font-style:normal;color:var(--acc)}
+.wkbar{display:flex;gap:6px;margin-top:14px}
+.wkbar i{flex:1;height:8px;border-radius:4px;background:#2d3035}
+.wkbar i.on{background:var(--acc)}
+.wkmeta{display:flex;justify-content:space-between;gap:12px;color:var(--hmute);font-size:14px;margin-top:6px}
+.sync{font-size:12px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow" id="hEyebrow">Week 1 · Build</div>
+    <h1 id="hTitle">Let's <em>train</em></h1>
+    <div class="wkbar" id="hBar" aria-hidden="true"></div>
+    <div class="wkmeta"><span id="hMeta">0 of 5 sessions this week</span><span class="sync" id="sync">Connecting…</span></div>
+  </div>
+</header>
+
+<style>
+.view{padding-top:16px}
+.label{font-size:13px;font-weight:700;color:var(--mute);margin:18px 0 8px}
+.next{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.next .nb{padding:18px}
+.next h2{font-size:34px}
+.next .why{color:var(--mute);font-size:15px;margin-top:4px}
+.next ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.next li{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.next li b{font-weight:600}
+.next li span{color:var(--mute);text-align:right;flex:none}
+.go{display:block;width:100%;border:0;background:var(--acc);color:#fff;font:800 22px "Barlow Condensed",sans-serif;min-height:60px;letter-spacing:.02em}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.chip.done{border-color:var(--ok);color:var(--ok)}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.alldone{background:var(--okbg);border-radius:20px;padding:20px}
+.alldone h2{font-size:30px;color:var(--ok)}
+.food{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.meter{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:6px}
+.meter .t{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter .t i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.meter.p .t i{background:var(--ink)}
+.meter b{font-weight:700;width:5.5em}
+.meter span{color:var(--mute);text-align:right}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+.slot{min-height:56px;border-radius:12px;border:2px solid var(--line);background:none;font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1.1;padding:4px}
+.slot[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#06210f}
+.link{background:none;border:0;color:var(--acc2);font-weight:700;padding:10px 0;min-height:44px}
+</style>
+<main class="wrap">
+<section class="view" id="vToday">
+  <div id="todayMain"></div>
+  <div class="label">Or pick another session this week</div>
+  <div class="chips" id="todayChips"></div>
+  <div class="label">Today's food</div>
+  <div class="food" id="todayFood"></div>
+</section>
+
+<style>
+.weeks{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 8px;scrollbar-width:none}
+.weeks::-webkit-scrollbar{display:none}
+.wk{flex:none;scroll-snap-align:start;width:58px;height:62px;border:2px solid var(--line);background:var(--card);border-radius:14px;display:grid;place-items:center;line-height:1;padding:6px 0}
+.wk b{font:800 22px "Barlow Condensed",sans-serif}
+.wk small{font-size:11px;color:var(--mute)}
+.wk.cur{border-color:var(--acc)}
+.wk[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.wk[aria-pressed=true] small{color:#fff}
+.wk.full small{color:var(--ok)}
+.wk[aria-pressed=true].full small{color:#fff}
+.whead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.whead h2{font-size:30px}
+.tag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--line)}
+.tag.hot{background:var(--acc);color:#fff}
+.scard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;min-height:76px}
+.scard .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--hero);color:var(--heroink);display:grid;place-items:center;font:800 20px "Barlow Condensed",sans-serif}
+.scard.done{border-color:var(--ok)}
+.scard.done .n{background:var(--ok);color:#06210f}
+.scard h3{font-size:22px}
+.scard small{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}
+.scard .arr{margin-left:auto;flex:none;color:var(--mute)}
+</style>
+<section class="view" id="vWeek" hidden>
+  <nav class="weeks" id="weeks" aria-label="Weeks"></nav>
+  <div class="whead"><h2 id="wTitle">Week 1</h2><span class="tag" id="wTag"></span></div>
+  <div id="wCards"></div>
+</section>
+
+<style>
+.dnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dnav h2{font-size:28px;text-align:center}
+.dnav small{display:block;text-align:center;color:var(--mute);font-size:14px}
+.rnd{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:20px;flex:none}
+.meal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.meal.on{border-color:var(--ok)}
+.mrow{display:flex;gap:12px;align-items:flex-start}
+.tick{flex:none;width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:none;display:grid;place-items:center;font-size:22px;color:transparent}
+.tick[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#06210f}
+.mt{flex:1}
+.mt small{color:var(--mute);font-size:13px;font-weight:700}
+.mt h3{font-size:21px;margin-top:1px}
+.mt p{margin:2px 0 0;color:var(--mute);font-size:14px;line-height:1.4}
+.mac{flex:none;text-align:right;font-size:14px;color:var(--mute);line-height:1.3}
+.mac b{display:block;color:var(--ink);font-size:16px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-left:60px}
+.opt{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:none;font-size:14px;font-weight:600}
+.opt[aria-pressed=true]{border-color:var(--acc);color:var(--acc2)}
+.batch{background:var(--hero);color:var(--heroink);border-radius:20px;padding:18px;margin-top:18px}
+.batch h2{font-size:28px}
+.batch .eyebrow{margin-bottom:4px}
+.rec{border-top:1px solid #2d3035;padding-top:12px;margin-top:12px}
+.rec h3{font-size:22px}
+.rec p{margin:4px 0;color:#d6d2ca;font-size:15px}
+.rec ul{margin:6px 0 0;padding-left:18px;color:#d6d2ca;font-size:15px}
+.bsel{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bsel button{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid #3a3d42;background:none;color:var(--heroink);font-size:14px;font-weight:600}
+.bsel button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.copy{margin-top:14px;width:100%;min-height:52px;border-radius:14px;border:0;background:var(--acc);color:#fff;font:800 19px "Barlow Condensed",sans-serif}
+.note{color:var(--mute);font-size:14px;margin:12px 2px}
+</style>
+<section class="view" id="vEat" hidden>
+  <div class="dnav">
+    <button class="rnd" id="dPrev" aria-label="Previous day">‹</button>
+    <div><h2 id="dTitle">Today</h2><small id="dSub"></small></div>
+    <button class="rnd" id="dNext" aria-label="Next day">›</button>
+  </div>
+  <div class="food" id="eTotals"></div>
+  <div class="label">Meals</div>
+  <div id="eMeals"></div>
+  <div class="batch" id="eBatch"></div>
+  <p class="note">Calories and protein are estimates per portion. Weekends follow the same plan; swap in a meal out if you like and keep the protein up.</p>
+</section>
+
+<style>
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.panel h2{font-size:26px;margin-bottom:4px}
+.panel p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.wrow{display:flex;gap:10px}
+.wrow input{flex:1;font-size:20px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg)}
+.wrow button{flex:none;min-width:96px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:800 19px "Barlow Condensed",sans-serif}
+.advice{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:15px}
+.advice b{display:block}
+.bars{display:grid;gap:6px;margin-top:8px}
+.br{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.br .t{height:20px;border-radius:6px;background:var(--bg);overflow:hidden}
+.br .t i{display:block;height:100%;background:var(--acc)}
+.br em{font-style:normal;text-align:right;font-weight:600}
+.br span{color:var(--mute)}
+.lifts{display:grid;gap:8px}
+.lift{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
+.lift span{color:var(--mute);text-align:right}
+.set{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.set label{font-weight:600}
+.set label small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.set input{width:100%;font-size:18px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);text-align:right}
+</style>
+<section class="view" id="vProg" hidden>
+  <div class="panel">
+    <h2>Weigh-in</h2>
+    <p>Weigh yourself first thing, after the loo, 2–3 mornings a week. The weekly average is what counts.</p>
+    <div class="wrow"><input id="wtIn" type="number" inputmode="decimal" step="0.1" min="30" max="250" placeholder="kg" aria-label="Today's weight in kg"><button id="wtSave">Save</button></div>
+    <div class="advice" id="wtAdvice"></div>
+    <div class="bars" id="wtBars"></div>
+  </div>
+  <div class="panel">
+    <h2>Sessions done</h2>
+    <div class="bars" id="sBars"></div>
+  </div>
+  <div class="panel">
+    <h2>Main lifts: last logged</h2>
+    <div class="lifts" id="lLast"></div>
+  </div>
+  <div class="panel">
+    <h2>Your numbers</h2>
+    <p>Weights in kg are worked out from these. Update them after your week 1 tests and again in week 8 or 9.</p>
+    <div id="setList"></div>
+  </div>
+  <div class="panel">
+    <h2>Backup</h2>
+    <p>Everything is saved on this phone only. Download a backup now and then, and restore it on a new phone or after clearing your browser.</p>
+    <div class="wrow"><button id="bkSave" style="flex:1;min-height:52px">Download backup</button><button id="bkLoad" style="flex:1;min-height:52px;background:var(--line);color:var(--ink)">Restore</button></div>
+    <input type="file" id="bkFile" accept="application/json,.json" hidden>
+  </div>
+</section>
+</main>
+
+<style>
+.sess{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;padding-bottom:120px}
+.shead{position:sticky;top:0;background:var(--hero);color:var(--heroink);z-index:2}
+.shead .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:12px}
+.back{width:48px;height:48px;border-radius:50%;border:0;background:#2a2d31;color:#fff;font-size:22px;flex:none}
+.shead h2{font-size:26px}
+.shead small{color:var(--hmute);font-size:14px}
+.sprog{height:6px;background:#2d3035}
+.sprog i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px}
+.ex.on{border-color:var(--ok);background:color-mix(in srgb,var(--card) 88%,var(--ok))}
+.exrow{display:flex;gap:12px;align-items:flex-start}
+.ex h3{font:700 18px/1.3 Barlow,sans-serif}
+.ex.on h3{color:var(--mute)}
+.rx{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:3px}
+.rx .p{font-weight:600;font-size:15px}
+.rx .kg{font:800 28px/1 "Barlow Condensed",sans-serif;color:var(--acc2)}
+.rx .pc{color:var(--mute);font-size:13px}
+.why2{color:var(--mute);font-size:14px;line-height:1.4;margin-top:6px}
+.last{font-size:13px;color:var(--mute);margin-top:6px}
+.last b{color:var(--ink);font-weight:600}
+.exfoot{display:flex;gap:8px;margin-top:10px;padding-left:60px}
+.exfoot input{flex:1;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
+.tbtn{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--acc);background:none;color:var(--acc2);font-weight:700}
+.finish{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:3}
+.finish button{display:block;width:100%;max-width:688px;margin:0 auto;min-height:60px;border:0;border-radius:16px;background:var(--acc);color:#fff;font:800 22px "Barlow Condensed",sans-serif}
+.finish button.undo{background:var(--line);color:var(--ink)}
+</style>
+<div class="sess" id="sess" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="shead">
+    <div class="wrap">
+      <button class="back" id="sBack" aria-label="Back">←</button>
+      <div><h2 id="sTitle">Session</h2><small id="sSub"></small></div>
+    </div>
+    <div class="sprog"><i id="sProg"></i></div>
+  </div>
+  <div class="wrap" id="sList"></div>
+  <div class="finish"><button id="sFinish">Finish session</button></div>
+</div>
+
+<style>
+.tm{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.tmb{background:var(--hero);color:var(--heroink);width:100%;max-width:720px;border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.tmh{display:flex;justify-content:space-between;align-items:center}
+.tmh h2{font-size:24px}
+.tmh button{width:44px;height:44px;border-radius:50%;border:0;background:#2a2d31;color:#fff;font-size:20px}
+.tmo{display:flex;gap:6px;margin-top:12px}
+.tmo button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid #3a3d42;background:none;color:var(--heroink);font-weight:700}
+.tmo button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tmd{font:800 clamp(72px,24vw,120px)/1 "Barlow Condensed",sans-serif;text-align:center;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.tmd.end{color:var(--acc)}
+.tms{text-align:center;color:var(--hmute);min-height:22px}
+.mins{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.mins button{min-width:52px;min-height:44px;border-radius:12px;border:1.5px solid #3a3d42;background:none;color:var(--heroink);font-weight:700}
+.mins button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.tmc{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px}
+.tmc button{min-height:60px;border-radius:16px;border:0;font:800 22px "Barlow Condensed",sans-serif}
+.tmc .rs{background:#2a2d31;color:#fff}
+.tmc .ss{background:var(--acc);color:#fff}
+</style>
+<div class="tm" id="tm" hidden role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+  <div class="tmb">
+    <div class="tmh"><h2 id="tmTitle">Timer</h2><button id="tmClose" aria-label="Close timer">✕</button></div>
+    <div class="tmo"><button data-mode="up" aria-pressed="true">Stopwatch</button><button data-mode="down" aria-pressed="false">Countdown</button><button data-mode="emom" aria-pressed="false">EMOM</button></div>
+    <div class="tmd" id="tmD">0:00</div>
+    <div class="tms" id="tmS">For time: start, then stop when you finish</div>
+    <div class="mins" id="tmMins" hidden></div>
+    <div class="tmc"><button class="rs" id="tmReset">Reset</button><button class="ss" id="tmGo">Start</button></div>
+  </div>
+</div>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--hero);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.tabs div{display:flex;gap:6px;max-width:720px;margin:0 auto}
+.tabs button{flex:1;min-height:56px;border:0;border-radius:14px;background:none;color:var(--hmute);font:700 17px "Barlow Condensed",sans-serif;display:grid;place-items:center;gap:2px;padding:6px 0}
+.tabs svg{width:22px;height:22px}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ok);color:#06210f;font-weight:700;padding:12px 18px;border-radius:14px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100% - 32px);text-align:center}
+</style>
+<nav class="tabs" aria-label="Sections"><div>
+  <button data-v="vToday" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>Today</button>
+  <button data-v="vWeek" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Week</button>
+  <button data-v="vEat" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4M17 3c-2 2-2 6 0 8v10"/></svg>Eat</button>
+  <button data-v="vProg" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
+</div></nav>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script id="progData" type="application/json">[{"w":1,"date":"2026-12-14","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"4 x 8","q":0.55,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"4 x 6–8, add load","t":"Lean forward for chest."},{"e":"Low-to-high cable fly + DB squeeze press (superset)","p":"3 x 12–15 + 10"},{"e":"Seated DB shoulder press","p":"3 x 8–10"},{"e":"Cable lateral raise","p":"3 x 15/side"},{"e":"EZ-bar curl + skull crusher (superset)","p":"3 x 10 + 10"},{"e":"Hanging leg raise","p":"3 x 10–15"},{"e":"Finisher","p":"8-min EMOM: odd minutes 12 cal bike, even minutes 10 cal ski"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press: test","p":"Build to a heavy 3","t":"Your 1RM is about the 3-rep weight × 1.07."},{"e":"Weighted chin-up: test","p":"Build to a heavy 3, then 3 x 8 at bodyweight","t":"Palms facing you. Your 1RM (added kg) is about the 3-rep added weight × 1.07."},{"e":"Flat DB press","p":"3 x 8–10"},{"e":"Face pull + reverse pec deck (superset)","p":"3 x 15 + 15"},{"e":"Lateral raise myo-reps","p":"1 x 15, then 4 x 5 with 5 breaths rest"},{"e":"Incline DB curl + overhead cable extension (superset)","p":"3 x 10 + 12"},{"e":"Hammer curl","p":"3 x 12"},{"e":"Ab wheel rollout","p":"3 x 10"},{"e":"Finisher","p":"5 rounds: 10 wall balls + 5 burpees"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"4 x 8","q":0.65,"r":"Back squat"},{"e":"Deadlift","p":"3 x 8","q":0.625,"r":"Deadlift"},{"e":"WOD: 5 rounds for time","p":"5 clean & jerk (70kg), 10 burpees, 15 wall balls"},{"e":"L-sit hold (parallettes)","p":"3 x 20s"}]},{"s":4,"n":"Intervals","it":[{"e":"Run 5 x 1km","p":"10k effort (RPE 7), 90s rest"},{"e":"Core","p":"3 x 30s hollow hold"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"40 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":2,"date":"2026-12-21","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"4 x 8","q":0.575,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"3 x 10–12, bodyweight, 2s pause at the bottom","t":"Lean forward for chest."},{"e":"Pec deck, 2s squeeze + Svend plate press (superset)","p":"3 x 12 + 15"},{"e":"Arnold press","p":"3 x 10"},{"e":"Lean-away DB lateral raise","p":"3 x 12/side"},{"e":"Barbell curl + close-grip bench (superset)","p":"3 x 8 + 8"},{"e":"Hanging knee raise with twist","p":"3 x 12"},{"e":"Finisher","p":"3 x 2 min max cal row, 1 min rest. Log the total"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"4 x 8","q":0.675,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"4 x 6","q":0.725,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"Paused DB press (2s at the bottom)","p":"3 x 8"},{"e":"Rear-delt DB fly + band pull-apart (superset)","p":"3 x 15 + 20"},{"e":"Cable Y-raise","p":"3 x 15"},{"e":"Bayesian cable curl + overhead DB extension (superset)","p":"3 x 12 + 10"},{"e":"Cross-body hammer curl","p":"3 x 10/arm"},{"e":"Reverse crunch, slow lower","p":"3 x 15"},{"e":"Finisher","p":"4 x 20m heavy sled push, walk back as rest"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"4 x 8","q":0.675,"r":"Back squat"},{"e":"Romanian deadlift","p":"3 x 10"},{"e":"WOD: 12-min AMRAP","p":"3 power cleans (80kg), 6 burpee box jump-overs, 9 cal row"},{"e":"Dead bug with band","p":"3 x 10/side"}]},{"s":4,"n":"Intervals","it":[{"e":"Ski 10 x 1 min hard / 1 min easy","p":"Hold the same pace on every rep"},{"e":"Core","p":"3 x 10 slow lying leg raises"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"45 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":3,"date":"2026-12-28","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"4 x 6","q":0.625,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"4 x 6–8, add load","t":"Lean forward for chest."},{"e":"Incline DB fly + close-grip push-up (superset)","p":"3 x 12 + max"},{"e":"Half-kneeling landmine press","p":"3 x 10/side"},{"e":"DB lateral raise 21s","p":"3 x 7+7+7"},{"e":"Preacher curl + rope pushdown (superset)","p":"3 x 12 + 15"},{"e":"Bench reverse crunch","p":"3 x 15"},{"e":"Finisher","p":"Ladder 10-9-8…1: cal ski then cal bike, for time"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"4 x 6","q":0.725,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"4 x 5","q":0.75,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"30° DB press","p":"3 x 10"},{"e":"Cable reverse fly + prone Y-T raise (superset)","p":"3 x 15 + 10"},{"e":"Seated partial lateral raise","p":"3 x 20"},{"e":"Concentration curl + single-arm overhead extension (superset)","p":"3 x 10/arm + 12/arm"},{"e":"Rope hammer curl","p":"3 x 15"},{"e":"Dragon flag negatives","p":"3 x 5"},{"e":"Finisher","p":"6-min AMRAP: 8 burpee broad jumps + 12 KB swings (32kg)"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"4 x 6","q":0.725,"r":"Back squat"},{"e":"WOD: Christmas chipper, for time (25-min cap)","p":"50 cal row, 40 wall balls, 30 hang power cleans (60kg), 20 burpees over the bar, 10 shoulder-to-overhead (70kg)"},{"e":"Decline reverse crunch","p":"3 x 15"}]},{"s":4,"n":"Intervals","it":[{"e":"Row 4 x 4 min","p":"RPE 8, 3 min easy between"},{"e":"Core","p":"3 x 10 V-ups"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"45 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":4,"date":"2027-01-04","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"3 x 5","q":0.5,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"2 x 8","t":"Lean forward for chest."},{"e":"High-to-low cable crossover + incline DB squeeze press (superset)","p":"2 x 15 + 10"},{"e":"Machine shoulder press","p":"2 x 10–12"},{"e":"Seated DB lateral raise","p":"2 x 15"},{"e":"Spider curl + JM press (superset)","p":"2 x 12 + 10"},{"e":"Strict toes-to-bar","p":"2 x 8"},{"e":"Finisher","p":"6 min easy bike, nose breathing only (deload)"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"3 x 5","q":0.6,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"3 x 5","q":0.6,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"Machine chest press, squeeze at the top","p":"2 x 12"},{"e":"Chest-supported rear-delt row + face pull (superset)","p":"2 x 12 + 15"},{"e":"DB lateral raise 1.5 reps","p":"2 x 10"},{"e":"Drag curl + cross-body cable extension (superset)","p":"2 x 10 + 12/arm"},{"e":"Hammer curl","p":"2 x 12"},{"e":"Stability ball pike","p":"2 x 10"},{"e":"Finisher","p":"2 x 50m farmers carry at a moderate weight (deload)"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"3 x 5","q":0.6,"r":"Back squat"},{"e":"Deadlift","p":"2 x 5","q":0.6,"r":"Deadlift"},{"e":"WOD: 10-min EMOM, technique (deload)","p":"2 power cleans + 1 push jerk at 60kg. Crisp, not fast"},{"e":"Hollow rocks","p":"2 x 20"}]},{"s":4,"n":"Intervals","it":[{"e":"Run 6 x 2 min (deload)","p":"Threshold pace, 2 min walk between"},{"e":"Core","p":"2 x 30s side plank each side"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"35 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":5,"date":"2027-01-11","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"5 x 6","q":0.625,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"4 x 6–8, add load","t":"Lean forward for chest."},{"e":"Single-arm cross-body cable fly + deficit push-up (superset)","p":"3 x 12/side + max"},{"e":"Seated DB shoulder press","p":"3 x 8–10"},{"e":"Cable Y-raise","p":"3 x 15"},{"e":"Cable curl + diamond push-up (superset)","p":"3 x 15 + max"},{"e":"Captain's chair leg raise","p":"3 x 15"},{"e":"Finisher","p":"8 rounds: 20s all-out bike / 40s easy"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"5 x 6","q":0.725,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"5 x 5","q":0.75,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"Flat DB press","p":"3 x 8–10"},{"e":"Bent-over rear-delt cable fly + band face pull (superset)","p":"3 x 15 + 20"},{"e":"Lateral raise drop set","p":"3 x 12 → 10 → 8 (3 weights)"},{"e":"Zottman curl + Tate press (superset)","p":"3 x 10 + 12"},{"e":"Cross-body hammer curl","p":"3 x 10/arm"},{"e":"Ab wheel rollout","p":"3 x 10"},{"e":"Finisher","p":"Death by wall balls: 5 in minute 1, then +2 each minute. Stop at 10 min or when you miss"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"5 x 6","q":0.725,"r":"Back squat"},{"e":"Trap-bar deadlift","p":"4 x 6"},{"e":"WOD: 10-min EMOM, then a sprint","p":"2 squat cleans each minute, building from 65kg to about 85kg, then straight into 500m ski for time"},{"e":"Toes-to-bar","p":"3 x 10"}]},{"s":4,"n":"Intervals","it":[{"e":"Run 6 x 800m","p":"5k effort, 2 min rest"},{"e":"Core","p":"3 x 20 flutter kicks"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"50 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":6,"date":"2027-01-18","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"4 x 5","q":0.675,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"3 x 10–12, bodyweight, 2s pause at the bottom","t":"Lean forward for chest."},{"e":"Low-to-high cable fly + DB squeeze press (superset)","p":"3 x 12–15 + 10"},{"e":"Arnold press","p":"3 x 10"},{"e":"Lateral raise rest-pause","p":"1 x 20, then 3 mini-sets of 5"},{"e":"EZ-bar curl + skull crusher (superset)","p":"3 x 10 + 10"},{"e":"Lying leg raise with hip lift","p":"3 x 12"},{"e":"Finisher","p":"1000m row for time"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"4 x 5","q":0.775,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"4 x 4","q":0.8,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"Paused DB press (2s at the bottom)","p":"3 x 8"},{"e":"Face pull + reverse pec deck (superset)","p":"3 x 15 + 15"},{"e":"Lateral raise mechanical drop","p":"3 x 10 strict, then partials to failure"},{"e":"Incline DB curl + overhead cable extension (superset)","p":"3 x 10 + 12"},{"e":"Rope hammer curl","p":"3 x 15"},{"e":"Reverse crunch, slow lower","p":"3 x 15"},{"e":"Finisher","p":"4 rounds: 25m sled pull + 10 push-ups"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"4 x 5","q":0.775,"r":"Back squat"},{"e":"Deadlift","p":"4 x 5","q":0.75,"r":"Deadlift"},{"e":"WOD: 21-15-9 for time","p":"Hang power clean (60kg), toes-to-bar, cal bike"},{"e":"L-sit hold (parallettes)","p":"3 x 20s"}]},{"s":4,"n":"Intervals","it":[{"e":"Erg pyramid 1-2-3-4-3-2-1 min","p":"Rotate bike, row and ski, hard. Rest the same time as the work"},{"e":"Core","p":"3 x 10 ab wheel rollouts"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"55 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":7,"date":"2027-01-25","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"5 x 4","q":0.7,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"4 x 6–8, add load","t":"Lean forward for chest."},{"e":"Pec deck, 2s squeeze + Svend plate press (superset)","p":"3 x 12 + 15"},{"e":"Half-kneeling landmine press","p":"3 x 10/side"},{"e":"Cable lateral raise","p":"3 x 15/side"},{"e":"Barbell curl + close-grip bench (superset)","p":"3 x 8 + 8"},{"e":"Hanging leg raise","p":"3 x 10–15"},{"e":"Finisher","p":"4 x 250m ski sprint, 1 min rest"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"5 x 4","q":0.8,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"5 x 3","q":0.85,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"30° DB press","p":"3 x 10"},{"e":"Rear-delt DB fly + band pull-apart (superset)","p":"3 x 15 + 20"},{"e":"Lateral raise myo-reps","p":"1 x 15, then 4 x 5 with 5 breaths rest"},{"e":"Bayesian cable curl + overhead DB extension (superset)","p":"3 x 12 + 10"},{"e":"Hammer curl","p":"3 x 12"},{"e":"Dragon flag negatives","p":"3 x 5"},{"e":"Finisher","p":"50 wall balls for time"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"5 x 4","q":0.8,"r":"Back squat"},{"e":"Single-leg RDL","p":"3 x 8/leg"},{"e":"WOD: Every 2 min x 6 (heavy)","p":"2 clean & jerk at 85kg + 6 bar-facing burpees"},{"e":"Dead bug with band","p":"3 x 10/side"}]},{"s":4,"n":"Intervals","it":[{"e":"Run 8 x 400m","p":"Faster than 5k pace, 90s rest"},{"e":"Core","p":"3 x 20s L-sit"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"60 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":8,"date":"2027-02-01","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"3 x 3","q":0.55,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"2 x 8","t":"Lean forward for chest."},{"e":"Incline DB fly + close-grip push-up (superset)","p":"2 x 12 + max"},{"e":"Machine shoulder press","p":"2 x 10–12"},{"e":"Lean-away DB lateral raise","p":"2 x 12/side"},{"e":"Preacher curl + rope pushdown (superset)","p":"2 x 12 + 15"},{"e":"Hanging knee raise with twist","p":"2 x 12"},{"e":"Finisher","p":"5 x 1 min ski at a moderate pace / 1 min easy (deload)"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"3 x 3","q":0.65,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"3 x 3","q":0.65,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"Machine chest press, squeeze at the top","p":"2 x 12"},{"e":"Cable reverse fly + prone Y-T raise (superset)","p":"2 x 15 + 10"},{"e":"Cable Y-raise","p":"2 x 15"},{"e":"Concentration curl + single-arm overhead extension (superset)","p":"2 x 10/arm + 12/arm"},{"e":"Cross-body hammer curl","p":"2 x 10/arm"},{"e":"Stability ball pike","p":"2 x 10"},{"e":"Finisher","p":"3 x 20m light sled push (deload)"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"3 x 3","q":0.65,"r":"Back squat"},{"e":"Deadlift","p":"2 x 3","q":0.65,"r":"Deadlift"},{"e":"WOD: 3 rounds, easy (deload)","p":"400m run, 8 power cleans (50kg), 10 box step-ups"},{"e":"Decline reverse crunch","p":"2 x 15"}]},{"s":4,"n":"Intervals","it":[{"e":"Mixed erg 20 min easy (deload)","p":"5 min each of bike, row, ski and run, then 6 x 15s strides"},{"e":"Core","p":"2 x 8 slow reverse crunches"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"40 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":9,"date":"2027-02-08","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"4 x 5","q":0.65,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"3 x 6–8, add load","t":"Lean forward for chest."},{"e":"High-to-low cable crossover + incline DB squeeze press (superset)","p":"2 x 15 + 10"},{"e":"Seated DB shoulder press","p":"2 x 8–10"},{"e":"DB lateral raise 21s","p":"3 x 7+7+7"},{"e":"Spider curl + JM press (superset)","p":"3 x 12 + 10"},{"e":"Bench reverse crunch","p":"3 x 15"},{"e":"Finisher","p":"1000m ski at race pace, 1 min rest, then 500m row hard"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"4 x 5","q":0.75,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"4 x 5","q":0.75,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"Flat DB press","p":"2 x 8–10"},{"e":"Chest-supported rear-delt row + face pull (superset)","p":"3 x 12 + 15"},{"e":"Seated partial lateral raise","p":"3 x 20"},{"e":"Drag curl + cross-body cable extension (superset)","p":"3 x 10 + 12/arm"},{"e":"Rope hammer curl","p":"3 x 15"},{"e":"Ab wheel rollout","p":"3 x 10"},{"e":"Finisher","p":"4 rounds: 15m sled push at Pro weight + 10 burpee broad jumps"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"4 x 5","q":0.75,"r":"Back squat"},{"e":"Deadlift","p":"3 x 6","q":0.7,"r":"Deadlift"},{"e":"WOD: 4 rounds for time (30-min cap)","p":"1km run, 6 clean & jerk (70kg), 20 wall balls"},{"e":"Hollow rocks","p":"3 x 20"}]},{"s":4,"n":"Intervals","it":[{"e":"Run 6 x 1km","p":"Goal race pace, 90s rest"},{"e":"Core","p":"3 x 12 hanging knee-to-chest with a pause"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"60 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":10,"date":"2027-02-15","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"4 x 4","q":0.7,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"3 x 10–12, bodyweight, 2s pause at the bottom","t":"Lean forward for chest."},{"e":"Single-arm cross-body cable fly + deficit push-up (superset)","p":"2 x 12/side + max"},{"e":"Arnold press","p":"2 x 10"},{"e":"Seated DB lateral raise","p":"4 x 15"},{"e":"Cable curl + diamond push-up (superset)","p":"3 x 15 + max"},{"e":"Strict toes-to-bar","p":"3 x 8"},{"e":"Finisher","p":"4 x 500m row at race pace, 1 min rest"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"4 x 4","q":0.8,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"4 x 4","q":0.8,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"Paused DB press (2s at the bottom)","p":"2 x 8"},{"e":"Bent-over rear-delt cable fly + band face pull (superset)","p":"3 x 15 + 20"},{"e":"DB lateral raise 1.5 reps","p":"3 x 10"},{"e":"Zottman curl + Tate press (superset)","p":"3 x 10 + 12"},{"e":"Hammer curl","p":"3 x 12"},{"e":"Reverse crunch, slow lower","p":"3 x 15"},{"e":"Finisher","p":"100 wall balls for time, 8-min cap"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"WOD: Half Hyrox sim (replaces the lifting today)","p":"4 x (1km run + station): 1000m ski, 50m sled push, 50m sled pull, 80m burpee broad jumps. Run at race pace"}]},{"s":4,"n":"Intervals","it":[{"e":"Bike 10 x 30s all-out / 90s easy","p":"Short and sharp: your legs did the half sim this week"},{"e":"Core","p":"3 x 40s hollow rocks"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"65 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":11,"date":"2027-02-22","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"4 x 3","q":0.725,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"3 x 6–8, add load","t":"Lean forward for chest."},{"e":"Low-to-high cable fly + DB squeeze press (superset)","p":"2 x 12–15 + 10"},{"e":"Half-kneeling landmine press","p":"2 x 10/side"},{"e":"Cable Y-raise","p":"3 x 15"},{"e":"EZ-bar curl + skull crusher (superset)","p":"3 x 10 + 10"},{"e":"Captain's chair leg raise","p":"3 x 15"},{"e":"Finisher","p":"1000m row time trial. Compare with week 6"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"4 x 3","q":0.85,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"4 x 3","q":0.85,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"30° DB press","p":"2 x 10"},{"e":"Face pull + reverse pec deck (superset)","p":"3 x 15 + 15"},{"e":"Lateral raise drop set","p":"3 x 12 → 10 → 8 (3 weights)"},{"e":"Incline DB curl + overhead cable extension (superset)","p":"3 x 10 + 12"},{"e":"Cross-body hammer curl","p":"3 x 10/arm"},{"e":"Dragon flag negatives","p":"3 x 5"},{"e":"Finisher","p":"3 rounds: 50m farmers carry (2 x 32kg) + 25m sandbag lunges (30kg)"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"4 x 3","q":0.85,"r":"Back squat"},{"e":"Hip thrust","p":"4 x 8"},{"e":"WOD: 20-min AMRAP","p":"400m run, 5 power cleans (75kg), 10 burpee broad jumps"},{"e":"L-sit hold (parallettes)","p":"3 x 20s"}]},{"s":4,"n":"Intervals","it":[{"e":"Run 10 x 400m","p":"Faster than race pace, 60s rest"},{"e":"Core","p":"3 x 12 slow V-sit tucks"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"70 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":12,"date":"2027-03-01","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"3 x 3","q":0.55,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"2 x 8","t":"Lean forward for chest."},{"e":"Pec deck, 2s squeeze + Svend plate press (superset)","p":"2 x 12 + 15"},{"e":"Machine shoulder press","p":"2 x 10–12"},{"e":"Lateral raise rest-pause","p":"1 x 20, then 3 mini-sets of 5"},{"e":"Barbell curl + close-grip bench (superset)","p":"2 x 8 + 8"},{"e":"Lying leg raise with hip lift","p":"2 x 12"},{"e":"Finisher","p":"5 min easy ski (deload)"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"3 x 3","q":0.65,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"3 x 3","q":0.65,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"Machine chest press, squeeze at the top","p":"2 x 12"},{"e":"Rear-delt DB fly + band pull-apart (superset)","p":"2 x 15 + 20"},{"e":"Lateral raise mechanical drop","p":"2 x 10 strict, then partials to failure"},{"e":"Bayesian cable curl + overhead DB extension (superset)","p":"2 x 12 + 10"},{"e":"Rope hammer curl","p":"2 x 15"},{"e":"Stability ball pike","p":"2 x 10"},{"e":"Finisher","p":"2 x 25 wall balls, easy pace (deload)"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"3 x 3","q":0.65,"r":"Back squat"},{"e":"Deadlift","p":"2 x 5","q":0.6,"r":"Deadlift"},{"e":"WOD: 10-min EMOM (deload)","p":"Odd minutes: 3 hang power cleans (55kg). Even minutes: 12 cal row, easy"},{"e":"Dead bug with band","p":"2 x 10/side"}]},{"s":4,"n":"Intervals","it":[{"e":"Row 5 x 3 min (deload)","p":"Threshold, 2 min easy between"},{"e":"Core","p":"2 x 30s plank"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"45 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":13,"date":"2027-03-08","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"3 x 3","q":0.75,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"3 x 6–8, add load","t":"Lean forward for chest."},{"e":"Incline DB fly + close-grip push-up (superset)","p":"2 x 12 + max"},{"e":"Seated DB shoulder press","p":"2 x 8–10"},{"e":"Cable lateral raise","p":"3 x 15/side"},{"e":"Preacher curl + rope pushdown (superset)","p":"3 x 12 + 15"},{"e":"Hanging leg raise","p":"3 x 10–15"},{"e":"Finisher","p":"3 rounds, no rest: 300m ski + 300m row"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"3 x 3","q":0.85,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"3 x 3","q":0.85,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"Flat DB press","p":"2 x 8–10"},{"e":"Cable reverse fly + prone Y-T raise (superset)","p":"3 x 15 + 10"},{"e":"Lateral raise myo-reps","p":"1 x 15, then 4 x 5 with 5 breaths rest"},{"e":"Concentration curl + single-arm overhead extension (superset)","p":"3 x 10/arm + 12/arm"},{"e":"Hammer curl","p":"3 x 12"},{"e":"Ab wheel rollout","p":"3 x 10"},{"e":"Finisher","p":"4 x 25m sled pull at Pro weight, 60s rest"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"WOD: Full Hyrox sim (the whole session)","p":"8 x 1km run with all 8 stations at Pro weight, or the nearest you have. Practise transitions and sled setup. Log every split"}]},{"s":4,"n":"Intervals","it":[{"e":"Mixed erg 3 x 8 min","p":"Threshold, 2 min easy. Use ski, bike and row: no running the week of the full sim"},{"e":"Core","p":"3 x 12 cable crunch"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"50 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":14,"date":"2027-03-15","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"3 x 2","q":0.775,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"3 x 10–12, bodyweight, 2s pause at the bottom","t":"Lean forward for chest."},{"e":"High-to-low cable crossover + incline DB squeeze press (superset)","p":"2 x 15 + 10"},{"e":"Arnold press","p":"2 x 10"},{"e":"Lean-away DB lateral raise","p":"3 x 12/side"},{"e":"Spider curl + JM press (superset)","p":"3 x 12 + 10"},{"e":"Hanging knee raise with twist","p":"3 x 12"},{"e":"Finisher","p":"10-min EMOM: odd minutes 15 cal ski, even minutes 15 cal row"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"3 x 2","q":0.875,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"3 x 2","q":0.875,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"Paused DB press (2s at the bottom)","p":"2 x 8"},{"e":"Chest-supported rear-delt row + face pull (superset)","p":"3 x 12 + 15"},{"e":"Cable Y-raise","p":"3 x 15"},{"e":"Drag curl + cross-body cable extension (superset)","p":"3 x 10 + 12/arm"},{"e":"Cross-body hammer curl","p":"3 x 10/arm"},{"e":"Reverse crunch, slow lower","p":"3 x 15"},{"e":"Finisher","p":"80m burpee broad jumps for time, then max wall balls in what's left of 8 min"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"3 x 2","q":0.875,"r":"Back squat"},{"e":"Deadlift","p":"3 x 3","q":0.8,"r":"Deadlift"},{"e":"WOD: 3 rounds for time (25-min cap)","p":"800m run at race pace, 8 clean & jerk (60kg), 15 wall balls"},{"e":"Hollow rocks","p":"3 x 20"}]},{"s":4,"n":"Intervals","it":[{"e":"Compromised running, 4 rounds","p":"1km run at race pace + 15 cal ski, 2 min rest"},{"e":"Core","p":"3 x 10 strict toes-to-bar"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"60 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":15,"date":"2027-03-22","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"3 x 3","q":0.625,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"2 x 8","t":"Lean forward for chest."},{"e":"Single-arm cross-body cable fly + deficit push-up (superset)","p":"2 x 12/side + max"},{"e":"Half-kneeling landmine press","p":"2 x 10/side"},{"e":"DB lateral raise 21s","p":"2 x 7+7+7"},{"e":"Cable curl + diamond push-up (superset)","p":"2 x 15 + max"},{"e":"Bench reverse crunch","p":"2 x 15"},{"e":"Finisher","p":"2 x 500m ski at race pace, 2 min rest"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"3 x 3","q":0.7,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"3 x 3","q":0.7,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"30° DB press","p":"2 x 10"},{"e":"Bent-over rear-delt cable fly + band face pull (superset)","p":"2 x 15 + 20"},{"e":"Seated partial lateral raise","p":"2 x 20"},{"e":"Zottman curl + Tate press (superset)","p":"2 x 10 + 12"},{"e":"Rope hammer curl","p":"2 x 15"},{"e":"Dragon flag negatives","p":"2 x 5"},{"e":"Finisher","p":"2 rounds, smooth: 20 wall balls + 20m sandbag lunges"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"3 x 3","q":0.7,"r":"Back squat"},{"e":"Romanian deadlift","p":"2 x 8, light"},{"e":"WOD: 8-min EMOM (taper)","p":"Odd minutes: 2 power cleans (60kg). Even minutes: 200m run"},{"e":"Toes-to-bar","p":"2 x 10"}]},{"s":4,"n":"Intervals","it":[{"e":"Run 2 x 2km (taper)","p":"Race pace, 3 min rest"},{"e":"Core","p":"2 x 30s hollow hold"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"45 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]},{"w":16,"date":"2027-03-29","sessions":[{"s":1,"n":"Upper A: upper chest and arms","it":[{"e":"Incline barbell bench","p":"2 x 3","q":0.5,"r":"Bench press","of":"flat bench 1RM","t":"Upper chest. Leave 1–2 reps in reserve on the last set."},{"e":"Weighted dips","p":"2 x 8","t":"Lean forward for chest."},{"e":"Low-to-high cable fly + DB squeeze press (superset)","p":"2 x 12–15 + 10"},{"e":"Machine shoulder press","p":"2 x 10–12"},{"e":"Seated DB lateral raise","p":"2 x 15"},{"e":"EZ-bar curl + skull crusher (superset)","p":"2 x 10 + 10"},{"e":"Strict toes-to-bar","p":"2 x 8"},{"e":"Finisher","p":"3 x 1 min ski at race pace, 1 min easy"}]},{"s":2,"n":"Upper B: delts all round and arms","it":[{"e":"Strict press","p":"2 x 2","q":0.6,"r":"Strict press"},{"e":"Weighted chin-up (palms facing you)","p":"2 x 3","q":0.6,"r":"Weighted chin-up","t":"% of the added weight. Bodyweight makes these feel heavier than the % suggests, so adjust by feel."},{"e":"Machine chest press, squeeze at the top","p":"2 x 12"},{"e":"Face pull + reverse pec deck (superset)","p":"2 x 15 + 15"},{"e":"DB lateral raise 1.5 reps","p":"2 x 10"},{"e":"Incline DB curl + overhead cable extension (superset)","p":"2 x 10 + 12"},{"e":"Hammer curl","p":"2 x 12"},{"e":"Stability ball pike","p":"2 x 10"},{"e":"Finisher","p":"30 wall balls, unbroken if you can"}]},{"s":3,"n":"Lower + WOD","it":[{"e":"Back squat","p":"2 x 2","q":0.6,"r":"Back squat"},{"e":"WOD: Race-week opener","p":"3 rounds, full rest between: 3 power cleans (50kg) + 300m run at race pace"}]},{"s":4,"n":"Intervals","it":[{"e":"Run 6 x 1 min (opener)","p":"Race pace, 1 min easy"}]},{"s":5,"n":"Zone 2","it":[{"e":"Run or row","p":"30 min","t":"Conversational pace, breathing through your nose. Heart rate under about 70% of max."}]}]}]</script>
+<script>
+{
+const P = JSON.parse(document.getElementById('progData').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY = 864e5, START = new Date(2026, 11, 14);
+const DL = new Set([4, 8, 12]);
+const pad = n => String(n).padStart(2, '0');
+const dkey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const weekOf = d => Math.min(16, Math.max(1, Math.floor((d - START) / DAY / 7) + 1));
+const wkStart = w => new Date(START.getTime() + (w - 1) * 7 * DAY);
+const fmtD = (d, o) => d.toLocaleDateString('en-GB', o || {weekday:'short', day:'numeric', month:'short'});
+const fk = v => (v % 1 ? v.toFixed(1) : v) + 'kg';
+const phase = w => (w <= 8 ? 'Build' : 'Hyrox prep') + (DL.has(w) ? ' · deload' : w === 15 ? ' · taper' : w === 16 ? ' · race week' : w === 10 ? ' · half sim' : w === 13 ? ' · full sim' : '');
+
+// ---------- meals ----------
+const BREAKFAST = [
+  {n:'Greek yoghurt bowl', d:'300g 0% Greek yoghurt, 50g oats, 100g berries, 1 scoop whey', k:550, p:55},
+  {n:'Eggs on toast', d:'3 eggs + 150g egg whites scrambled, 2 slices sourdough, spinach', k:520, p:45},
+  {n:'Overnight protein oats', d:'60g oats, 1 scoop whey, 200ml semi-skimmed milk, berries. Make the night before', k:540, p:45}
+];
+const SNACKS = [
+  {n:'Shake + banana', d:'1 scoop whey in water, 1 banana', k:250, p:27},
+  {n:'Rice cakes + cottage cheese', d:'2 rice cakes, 150g cottage cheese, 1 apple', k:280, p:22},
+  {n:'Skyr + almonds', d:'1 skyr pot (150g) and 20g almonds', k:240, p:20},
+  {n:'Jerky + fruit', d:'40g beef jerky, 1 orange or apple', k:210, p:26}
+];
+const LUNCH = [
+  {n:'Chicken burrito bowls', k:620, p:52, ing:['900g chicken breast','375g basmati rice (dry)','2 tins black beans','3 peppers','2 onions','1 jar salsa','Fajita seasoning','1 lime, lettuce to serve'],
+   m:'Slice chicken and peppers, toss with fajita seasoning, roast 25 min at 200°C. Cook rice. Split rice, beans, chicken and veg into 5 tubs; salsa on the day.'},
+  {n:'Turkey bolognese pasta', k:610, p:52, ing:['1kg 2% turkey mince','400g wholewheat pasta (dry)','2 tins chopped tomatoes','250g mushrooms','2 carrots, 1 onion, 2 garlic cloves','Italian herbs, stock cube'],
+   m:'Brown the mince, add chopped veg, then tomatoes, herbs and stock. Simmer 25 min. Cook pasta 1 min under, drain, and split into 5 tubs with the sauce.'},
+  {n:'Chicken tikka and rice', k:600, p:55, ing:['900g chicken breast','300g 0% Greek yoghurt','3 tbsp tikka paste','375g basmati rice (dry)','250g spinach','2 onions'],
+   m:'Marinate diced chicken in yoghurt and tikka paste (overnight if you can). Bake 20 min at 220°C. Fry onions, wilt spinach. Portion with rice into 5 tubs.'},
+  {n:'Beef and broccoli stir-fry', k:640, p:50, ing:['900g lean beef strips','2 heads broccoli','375g jasmine rice (dry)','4 tbsp light soy sauce','2 tbsp honey','Garlic, ginger, 1 tbsp cornflour'],
+   m:'Stir-fry beef in batches on high heat. Add broccoli with a splash of water. Mix soy, honey, garlic, ginger and cornflour, add and toss until glossy. Portion with rice.'}
+];
+const DINNER = [
+  {n:'Cottage pie with sweet potato', k:690, p:48, ing:['900g 5% beef mince','1.2kg sweet potatoes','300g frozen peas','2 carrots, 1 onion','2 tbsp tomato purée, Worcestershire sauce, beef stock','Greens to serve'],
+   m:'Brown the mince with onion and carrot, add purée, Worcestershire, stock and peas, simmer 20 min. Top with mashed sweet potato, bake 25 min at 200°C. Cut into 5.'},
+  {n:'Chilli con carne and potatoes', k:720, p:52, ing:['900g 5% beef mince','2 tins kidney beans','2 tins chopped tomatoes','2 peppers, 1 onion','Chilli powder, cumin, smoked paprika','5 baking potatoes (microwave on the day)'],
+   m:'Brown mince with onion and peppers, add spices, tomatoes and beans. Simmer 30 min. Portion into 5. Microwave a potato for 8–10 min on the day.'},
+  {n:'Turkey meatballs, potatoes and beans', k:680, p:55, ing:['1kg 2% turkey mince','1 egg, 40g parmesan','2 jars passata (1.4kg)','1.5kg baby potatoes','500g green beans','Garlic, basil'],
+   m:'Mix mince, egg, parmesan and garlic, roll 30 meatballs, bake 15 min at 200°C. Simmer in passata 15 min. Roast potatoes, steam beans. Portion into 5.'},
+  {n:'Thai green chicken curry', k:710, p:52, ing:['1kg chicken breast','400ml light coconut milk','3 tbsp Thai green paste','2 peppers, 250g mangetout','400g jasmine rice (dry)','Fish sauce, lime'],
+   m:'Fry paste 1 min, add diced chicken, then coconut milk. Simmer 12 min, add veg for 3 min, finish with fish sauce and lime. Portion with rice.'}
+];
+const STAPLES = ['Breakfast and snacks for the week, roughly:','2kg 0% Greek yoghurt','1kg oats','1kg frozen berries','Whey protein','12 eggs + 1L egg whites','1 sourdough loaf','1L semi-skimmed milk','7 bananas, 7 apples or oranges','Rice cakes, 2 x 300g cottage cheese','2 large skyr pots, 100g almonds, beef jerky'];
+const SLOTS = [['b','Breakfast'],['s1','Snack'],['l','Lunch'],['s2','Snack'],['d','Dinner']];
+
+// ---------- state ----------
+let S = {orm:{'Back squat':null,'Deadlift':null,'Bench press':null,'Strict press':null,'Weighted chin-up':null}, kcal:2450, prot:185};
+let logs = {}, food = {}, wts = {}, batch = {};
+let view = 'vToday', wSel = weekOf(today0()), dSel = today0(), openS = null, focusIdx = null;
+let db = null, base = null; const LS = 'kez-hyrox-v2';
+
+function lsLoad(){ try{ const j = JSON.parse(localStorage.getItem(LS) || 'null'); if(j){ S = {...S, ...j.S, orm:{...S.orm, ...(j.S && j.S.orm)}}; logs = j.logs || {}; food = j.food || {}; wts = j.wts || {}; batch = j.batch || {}; } }catch(e){} }
+function lsSave(){ try{ localStorage.setItem(LS, JSON.stringify({S, logs, food, wts, batch})); }catch(e){} }
+
+const sess = (w, s) => P[w - 1].sessions.find(x => x.s === s);
+const skey = (w, s) => 'v2w' + w + 's' + s;
+const isDone = (w, s) => !!(logs[skey(w, s)] && logs[skey(w, s)].done);
+const doneIn = w => P[w - 1].sessions.filter(x => isDone(w, x.s)).length;
+const kg = it => { const v = S.orm[it.r]; return it.q && v ? Math.round(it.q * v / 2.5) * 2.5 : null; };
+const SHORT = {1:'Upper A', 2:'Upper B', 3:'Lower + WOD', 4:'Intervals', 5:'Zone 2'};
+const SUB = {1:'Upper chest and arms', 2:'Delts all round and arms', 3:'Squat, hinge, WOD', 4:'Ergs and running', 5:'Easy run or row'};
+const MINS = {1:'65 min', 2:'65 min', 3:'60 min', 4:'45 min'};
+const timed = it => /^(WOD|Finisher)|^Run |^Row |^Ski |^Bike |^Erg|^Mixed|^Compromised|Run or row/.test(it.e);
+
+function lastLog(name, w){
+  for(let x = w - 1; x >= 1; x--){
+    for(const s of P[x - 1].sessions){
+      for(let i = 0; i < s.it.length; i++){
+        if(s.it[i].e !== name) continue;
+        const l = logs[skey(x, s.s)]?.it?.['i' + i]?.l;
+        if(l) return {w:x, l};
+      }
+    }
+  }
+  return null;
+}
+
+// ---------- header ----------
+function renderHeader(){
+  const t = today0(), w = weekOf(t), n = doneIn(w);
+  const before = t < START;
+  $('hEyebrow').textContent = before ? 'Starts Monday 14 December' : 'Week ' + w + ' of 16 · ' + phase(w);
+  const nx = nextSession(w);
+  $('hTitle').innerHTML = view === 'vEat' ? 'Fuel the <em>work</em>' : view === 'vProg' ? 'Your <em>progress</em>' : n === 5 ? 'Week <em>done</em>' : nx ? esc(SHORT[nx.s]) + ' <em>next</em>' : "Let's <em>train</em>";
+  $('hBar').innerHTML = [1,2,3,4,5].map(s => `<i class="${isDone(w, s) ? 'on' : ''}"></i>`).join('');
+  $('hMeta').textContent = n + ' of 5 sessions this week';
+}
+function nextSession(w){ return P[w - 1].sessions.find(x => !isDone(w, x.s)) || null; }
+
+// ---------- today ----------
+function sessSummary(s){
+  return s.it.slice(0, 4).map(it => { const v = kg(it); return `<li><b>${esc(it.e)}</b><span>${esc(v ? fk(v) : (it.p && it.p.length < 22 ? it.p : ''))}</span></li>`; }).join('') + (s.it.length > 4 ? `<li><b style="color:var(--mute);font-weight:500">+ ${s.it.length - 4} more</b><span></span></li>` : '');
+}
+function renderToday(){
+  const t = today0(), w = weekOf(t), nx = nextSession(w);
+  const setup = !S.orm['Back squat'] && !S.orm['Bench press'] ? `<div class="alldone" style="background:var(--card);border:1px solid var(--acc);margin-bottom:6px"><h2 style="color:var(--acc)">First: your 1RMs</h2><p style="margin:6px 0 10px">Add them once and every weight in all 16 weeks is worked out for you.</p><button class="link" data-v="vProg" style="padding:0">Add my 1RMs →</button></div>` : '';
+  if(nx){
+    $('todayMain').innerHTML = setup + `<div class="label" style="margin-top:4px">Up next</div><div class="next"><div class="nb">
+      <h2>${esc(SHORT[nx.s])}</h2><div class="why">${esc(SUB[nx.s])}${MINS[nx.s] ? ' · about ' + MINS[nx.s] : ''}</div>
+      <ul>${sessSummary(nx)}</ul></div>
+      <button class="go" data-open="${w}-${nx.s}">Start session</button></div>`;
+  } else {
+    const nw = Math.min(16, w + 1);
+    $('todayMain').innerHTML = `<div class="alldone"><h2>All 5 done this week</h2><p style="margin:6px 0 0">Good work. Rest, eat well and hit the weigh-in.${w < 16 ? ' Week ' + nw + ' starts ' + esc(fmtD(wkStart(nw), {weekday:'long', day:'numeric', month:'short'})) + '.' : ''}</p></div>`;
+  }
+  $('todayChips').innerHTML = P[w - 1].sessions.filter(x => !nx || x.s !== nx.s).map(x => `<button class="chip${isDone(w, x.s) ? ' done' : ''}" data-open="${w}-${x.s}">${isDone(w, x.s) ? '✓ ' : ''}${esc(SHORT[x.s])}</button>`).join('');
+  const k = dkey(t), f = food[k] || {}, tot = dayTotals(t);
+  $('todayFood').innerHTML = meters(tot) + `<div class="slots">${SLOTS.map(([id, lab]) => `<button class="slot" data-qtick="${id}" aria-pressed="${!!(f.t && f.t[id])}">${f.t && f.t[id] ? '✓' : ''} ${lab}</button>`).join('')}</div>
+    <button class="link" data-v="vEat">See today's meals →</button>`;
+}
+
+// ---------- week ----------
+function renderWeek(){
+  const cw = weekOf(today0());
+  $('weeks').innerHTML = P.map(W => { const n = doneIn(W.w); return `<button class="wk${W.w === cw ? ' cur' : ''}${n === 5 ? ' full' : ''}" data-w="${W.w}" aria-pressed="${W.w === wSel}"><b>${W.w}</b><small>${n === 5 ? 'done' : DL.has(W.w) ? 'deload' : n + '/5'}</small></button>`; }).join('');
+  $('wTitle').textContent = 'Week ' + wSel;
+  $('wTag').textContent = phase(wSel) + ' · w/c ' + fmtD(wkStart(wSel), {day:'numeric', month:'short'});
+  $('wTag').className = 'tag' + (DL.has(wSel) || wSel >= 15 || wSel === 10 || wSel === 13 ? ' hot' : '');
+  $('wCards').innerHTML = P[wSel - 1].sessions.map(s => {
+    const d = isDone(wSel, s.s), main = s.it[0], v = kg(main);
+    return `<button class="scard${d ? ' done' : ''}" data-open="${wSel}-${s.s}"><span class="n">${d ? '✓' : s.s}</span><span><h3>${esc(SHORT[s.s])}</h3><small>${esc(main.e)}${v ? ' · ' + fk(v) : main.p && main.p.length < 30 ? ' · ' + esc(main.p) : ''}</small></span><svg class="arr" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>`;
+  }).join('');
+}
+
+// ---------- session ----------
+function renderSession(keepFocus){
+  if(!openS) return;
+  const [w, s] = openS, ss = sess(w, s), k = skey(w, s), L = logs[k] || {it:{}};
+  const ticked = ss.it.filter((_, i) => L.it && L.it['i' + i] && L.it['i' + i].d).length;
+  $('sTitle').textContent = SHORT[s];
+  $('sSub').textContent = 'Week ' + w + ' · ' + phase(w) + ' · ' + ticked + '/' + ss.it.length + ' done';
+  $('sProg').style.width = (ticked / ss.it.length * 100) + '%';
+  if(!keepFocus){
+    $('sList').innerHTML = ss.it.map((it, i) => {
+      const st = (L.it && L.it['i' + i]) || {}, v = kg(it), last = lastLog(it.e, w);
+      const pc = it.q ? `<span class="pc">${Math.round(it.q * 1000) / 10}% of ${esc(it.of || it.r.toLowerCase() + ' 1RM')}</span>` : '';
+      const need = it.q && !v ? `<span class="pc">Add your ${esc(it.r.toLowerCase())} 1RM in Progress</span>` : '';
+      return `<div class="ex${st.d ? ' on' : ''}" id="ex${i}">
+        <div class="exrow"><button class="tick" data-tick="${i}" aria-pressed="${!!st.d}" aria-label="Done: ${esc(it.e)}">✓</button>
+        <div style="flex:1"><h3>${esc(it.e)}</h3><div class="rx">${it.p ? `<span class="p">${esc(it.p)}</span>` : ''}${v ? `<span class="kg">${fk(v)}</span>` : ''}${pc}${need}</div>
+        ${it.t ? `<div class="why2">${esc(it.t)}</div>` : ''}
+        ${last ? `<div class="last">Last time (wk ${last.w}): <b>${esc(last.l)}</b></div>` : ''}</div></div>
+        <div class="exfoot"><input data-log="${i}" value="${esc(st.l || '')}" placeholder="Note: weight, reps, time" aria-label="Note for ${esc(it.e)}" enterkeyhint="done">${timed(it) ? `<button class="tbtn" data-timer="${i}">Timer</button>` : ''}</div>
+      </div>`;
+    }).join('');
+  } else {
+    ss.it.forEach((it, i) => { const st = (L.it && L.it['i' + i]) || {}; const el = $('ex' + i); if(el){ el.classList.toggle('on', !!st.d); el.querySelector('.tick').setAttribute('aria-pressed', !!st.d); } });
+  }
+  const done = !!L.done;
+  $('sFinish').textContent = done ? 'Mark as not done' : ticked === ss.it.length ? 'Finish session ✓' : 'Finish session';
+  $('sFinish').className = done ? 'undo' : '';
+}
+// ---------- routing: every screen is a page in history, so the phone's back button works ----------
+const HASH = {vToday:'today', vWeek:'week', vEat:'eat', vProg:'progress'};
+const VIEW = {today:'vToday', week:'vWeek', eat:'vEat', progress:'vProg'};
+let steps = 0, tmItem = null;
+function nav(h){ if(location.hash.slice(1) === h){ route(); return; } steps++; location.hash = h; }
+function back(fallback){ if(steps > 0){ steps--; history.back(); } else { history.replaceState(null, '', '#' + fallback); route(); } }
+function route(){
+  const h = location.hash.slice(1), m = h.match(/^s-(\d{1,2})-([1-5])(-timer)?$/);
+  if(m && +m[1] >= 1 && +m[1] <= 16){
+    const w = +m[1], s = +m[2];
+    if(!openS || openS[0] !== w || openS[1] !== s) openSession(w, s);
+    if(m[3] && $('tm').hidden) openTimer(tmItem || {e:'Timer', p:''});
+    if(!m[3] && !$('tm').hidden){ tmStop(); $('tm').hidden = true; }
+    return;
+  }
+  if(!$('tm').hidden){ tmStop(); $('tm').hidden = true; }
+  if(openS){ openS = null; $('sess').hidden = true; document.body.style.overflow = ''; }
+  setView(VIEW[h] || 'vToday');
+}
+addEventListener('hashchange', route);
+const sessHash = () => openS ? 's-' + openS[0] + '-' + openS[1] : HASH[view];
+
+function openSession(w, s){
+  openS = [w, s]; $('sess').hidden = false; document.body.style.overflow = 'hidden';
+  renderSession(); $('sess').scrollTop = 0; $('sBack').focus();
+}
+function closeSession(){ back(HASH[view]); }
+
+// ---------- eat ----------
+const wOfDate = d => weekOf(d);
+function bOf(w){ const b = batch['bw' + w] || {}; return {l: b.l ?? (w - 1) % LUNCH.length, d: b.d ?? (w - 1) % DINNER.length}; }
+function dayMeals(d){
+  const k = dkey(d), f = food[k] || {}, c = f.c || {}, b = bOf(wOfDate(d));
+  return {b: BREAKFAST[c.b ?? 0], s1: SNACKS[c.s1 ?? 0], l: LUNCH[b.l], s2: SNACKS[c.s2 ?? 1], d: DINNER[b.d]};
+}
+function dayTotals(d){
+  const f = food[dkey(d)] || {}, m = dayMeals(d); let k = 0, p = 0;
+  SLOTS.forEach(([id]) => { if(f.t && f.t[id]){ k += m[id].k; p += m[id].p; } });
+  return {k, p};
+}
+function meters(t){
+  return `<div class="meter"><b>Calories</b><div class="t"><i style="width:${Math.min(100, t.k / S.kcal * 100)}%"></i></div><span>${t.k} / ${S.kcal}</span></div>
+          <div class="meter p"><b>Protein</b><div class="t"><i style="width:${Math.min(100, t.p / S.prot * 100)}%"></i></div><span>${t.p} / ${S.prot}g</span></div>`;
+}
+function renderEat(){
+  const d = dSel, k = dkey(d), f = food[k] || {}, c = f.c || {}, m = dayMeals(d), w = wOfDate(d), b = bOf(w);
+  const isT = dkey(today0()) === k;
+  $('dTitle').textContent = isT ? 'Today' : fmtD(d, {weekday:'long'});
+  $('dSub').textContent = fmtD(d, {day:'numeric', month:'long'}) + ' · week ' + w;
+  $('eTotals').innerHTML = meters(dayTotals(d));
+  $('eMeals').innerHTML = SLOTS.map(([id, lab]) => {
+    const it = m[id], on = !!(f.t && f.t[id]);
+    let opts = '';
+    if(id === 'b') opts = BREAKFAST.map((o, i) => `<button class="opt" data-pick="b:${i}" aria-pressed="${(c.b ?? 0) === i}">${esc(o.n)}</button>`).join('');
+    if(id === 's1' || id === 's2') opts = SNACKS.map((o, i) => `<button class="opt" data-pick="${id}:${i}" aria-pressed="${(c[id] ?? (id === 's1' ? 0 : 1)) === i}">${esc(o.n)}</button>`).join('');
+    return `<div class="meal${on ? ' on' : ''}"><div class="mrow"><button class="tick" data-ftick="${id}" aria-pressed="${on}" aria-label="Eaten: ${lab}">✓</button>
+      <div class="mt"><small>${lab}${id === 'l' || id === 'd' ? ' · batch' : ''}</small><h3>${esc(it.n)}</h3>${it.d ? `<p>${esc(it.d)}</p>` : ''}</div>
+      <div class="mac"><b>${it.k}</b>kcal<br>${it.p}g P</div></div>${opts ? `<div class="opts">${opts}</div>` : ''}</div>`;
+  }).join('');
+  const L = LUNCH[b.l], D = DINNER[b.d];
+  $('eBatch').innerHTML = `<div class="eyebrow">Week ${w} batch cook · makes 5 lunches and 5 dinners</div><h2>Cook once, eat all week</h2>
+    <div class="rec"><h3>Lunch: ${esc(L.n)}</h3><p>${esc(L.m)}</p><ul>${L.ing.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="bsel">${LUNCH.map((o, i) => `<button data-batch="l:${i}" aria-pressed="${b.l === i}">${esc(o.n)}</button>`).join('')}</div></div>
+    <div class="rec"><h3>Dinner: ${esc(D.n)}</h3><p>${esc(D.m)}</p><ul>${D.ing.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="bsel">${DINNER.map((o, i) => `<button data-batch="d:${i}" aria-pressed="${b.d === i}">${esc(o.n)}</button>`).join('')}</div></div>
+    <button class="copy" id="copyList">Copy this week's shopping list</button>`;
+}
+
+// ---------- progress ----------
+function wtByWeek(){
+  const out = {};
+  Object.entries(wts).forEach(([k, v]) => { const d = new Date(k + 'T00:00:00'); const w = Math.floor((d - START) / DAY / 7) + 1; (out[w] = out[w] || []).push(v); });
+  return Object.fromEntries(Object.entries(out).map(([w, a]) => [w, a.reduce((x, y) => x + y, 0) / a.length]));
+}
+function renderProg(){
+  const ww = wtByWeek(), keys = Object.keys(ww).map(Number).sort((a, b) => a - b);
+  const tk = dkey(today0()); $('wtIn').placeholder = wts[tk] ? wts[tk] + ' kg saved today' : 'Today, kg';
+  let adv = '<b>Log a few weigh-ins to see your trend.</b>Two weeks of averages and the app will tell you whether to adjust your calories.';
+  if(keys.length >= 2){
+    const a = ww[keys[keys.length - 2]], b = ww[keys[keys.length - 1]], ch = b - a;
+    const s = (ch > 0 ? '+' : '') + ch.toFixed(2) + 'kg vs last week';
+    if(ch < -0.6) adv = `<b>${s}: dropping fast.</b>Add about 200 kcal a day to protect muscle and keep your lifts moving.`;
+    else if(ch <= -0.2) adv = `<b>${s}: right on target.</b>Keep calories where they are.`;
+    else adv = `<b>${s}: holding steady.</b>If it stays like this for two weeks, take about 150 kcal a day off.`;
+  }
+  $('wtAdvice').innerHTML = adv;
+  const vals = keys.map(k => ww[k]), lo = Math.min(...vals, 999) - 1, hi = Math.max(...vals, 0);
+  $('wtBars').innerHTML = keys.slice(-8).map(k => `<div class="br"><span>Wk ${k < 1 ? 'pre' : k}</span><div class="t"><i style="width:${hi > lo ? (ww[k] - lo) / (hi - lo) * 100 : 50}%"></i></div><em>${ww[k].toFixed(1)}kg</em></div>`).join('');
+  const cw = weekOf(today0());
+  $('sBars').innerHTML = P.filter(W => W.w <= Math.max(cw, 1)).map(W => { const n = doneIn(W.w); return `<div class="br"><span>Wk ${W.w}</span><div class="t"><i style="width:${n * 20}%"></i></div><em>${n}/5</em></div>`; }).join('');
+  const MAIN = ['Incline barbell bench','Strict press','Weighted chin-up (palms facing you)','Back squat','Deadlift'];
+  $('lLast').innerHTML = MAIN.map(n => { const l = lastLog(n, 17); return `<div class="lift"><b>${esc(n.replace(' (palms facing you)', ''))}</b><span>${l ? esc(l.l) + ' · wk ' + l.w : 'Nothing logged yet'}</span></div>`; }).join('');
+  if(!(document.activeElement && document.activeElement.dataset && document.activeElement.dataset.set)) renderSettings();
+}
+function renderSettings(){
+  const rows = [['Back squat','1RM kg'],['Deadlift','1RM kg'],['Bench press','1RM kg, incline uses this'],['Strict press','Test in week 1: heavy 3 × 1.07'],['Weighted chin-up','Added kg. Test in week 1: heavy 3 × 1.07']];
+  $('setList').innerHTML = rows.map(([n, h]) => `<div class="set"><label for="o-${n.replace(/\W/g,'')}">${esc(n)}<small>${esc(h)}</small></label><input id="o-${n.replace(/\W/g,'')}" data-set="orm:${esc(n)}" type="number" inputmode="decimal" step="0.5" value="${S.orm[n] ?? ''}" placeholder="kg"></div>`).join('') +
+    `<div class="set"><label for="o-kcal">Calories a day<small>Start at 2,450 and adjust with your trend</small></label><input id="o-kcal" data-set="kcal" type="number" inputmode="numeric" step="50" value="${S.kcal}"></div>
+     <div class="set"><label for="o-prot">Protein a day (g)<small>About 2g per kg of bodyweight</small></label><input id="o-prot" data-set="prot" type="number" inputmode="numeric" step="5" value="${S.prot}"></div>`;
+}
+
+function renderAll(){
+  renderHeader();
+  if(view === 'vToday') renderToday();
+  if(view === 'vWeek') renderWeek();
+  if(view === 'vEat') renderEat();
+  if(view === 'vProg') renderProg();
+  if(openS) renderSession(true);
+}
+function setView(v){
+  view = v;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  ['vToday','vWeek','vEat','vProg'].forEach(x => $(x).hidden = x !== v);
+  renderAll(); scrollTo(0, 0);
+  if(v === 'vWeek') setTimeout(() => { const n = document.querySelector('.wk[aria-pressed=true]'); n && n.scrollIntoView({inline:'center', block:'nearest'}); }, 30);
+}
+function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); }
+
+// ---------- saving ----------
+const busy = {}, again = {}, timers = {};
+function payload(id){
+  if(id === 'settings') return {S};
+  if(id.startsWith('v2w')) return logs[id];
+  if(id.startsWith('f')) return food[id.slice(1)];
+  if(id.startsWith('wt')) return {kg: wts[id.slice(2)]};
+  if(id.startsWith('bw')) return batch[id];
+}
+function save(id){ lsSave(); }
+const later = (id, ms) => { clearTimeout(timers[id]); timers[id] = setTimeout(() => save(id), ms); };
+const L = k => { logs[k] = logs[k] || {done:false, it:{}}; logs[k].it = logs[k].it || {}; return logs[k]; };
+const F = d => { const k = dkey(d); food[k] = food[k] || {t:{}, c:{}}; food[k].t = food[k].t || {}; food[k].c = food[k].c || {}; return food[k]; };
+
+// ---------- timer ----------
+let tmMode = 'up', tmMin = 12, tmRun = false, tmT0 = 0, tmAcc = 0, tmInt = null, tmLastMin = -1, actx = null;
+function beep(n){ try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); for(let i = 0; i < n; i++){ const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(actx.destination); const t = actx.currentTime + i * .25; g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .18); o.start(t); o.stop(t + .2); } }catch(e){} }
+const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + pad(s % 60); };
+function tmTick(){
+  const el = tmAcc + (tmRun ? Date.now() - tmT0 : 0), D = $('tmD');
+  D.classList.remove('end');
+  if(tmMode === 'up'){ D.textContent = mmss(el); $('tmS').textContent = tmRun ? 'Running' : 'For time: start, then stop when you finish'; }
+  if(tmMode === 'down'){ const left = tmMin * 60000 - el; D.textContent = mmss(left + 999); $('tmS').textContent = tmMin + '-min AMRAP or cap';
+    if(left <= 0 && tmRun){ tmStop(); D.textContent = '0:00'; D.classList.add('end'); $('tmS').textContent = 'Time!'; beep(3); } }
+  if(tmMode === 'emom'){ const m = Math.floor(el / 60000); const left = 60000 - (el % 60000);
+    if(m >= tmMin && tmRun){ tmStop(); D.textContent = 'Done'; D.classList.add('end'); $('tmS').textContent = tmMin + ' rounds finished'; beep(3); return; }
+    D.textContent = mmss(left + 999); $('tmS').textContent = 'Round ' + Math.min(m + 1, tmMin) + ' of ' + tmMin;
+    if(tmRun && m !== tmLastMin){ if(tmLastMin >= 0) beep(1); tmLastMin = m; } }
+}
+function tmStop(){ if(tmRun){ tmAcc += Date.now() - tmT0; tmRun = false; } clearInterval(tmInt); $('tmGo').textContent = 'Start'; }
+function tmReset(){ tmStop(); tmAcc = 0; tmLastMin = -1; tmTick(); }
+function tmRenderMode(){
+  document.querySelectorAll('.tmo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === tmMode));
+  $('tmMins').hidden = tmMode === 'up';
+  $('tmMins').innerHTML = [6,8,10,12,15,20,25,30].map(m => `<button data-min="${m}" aria-pressed="${m === tmMin}">${m}</button>`).join('');
+  tmReset();
+}
+function openTimer(it){
+  const txt = (it.e + ' ' + (it.p || '')), m = txt.match(/(\d+)-min/);
+  tmMode = /EMOM/.test(txt) ? 'emom' : /AMRAP|cap|Death by/.test(txt) || m ? 'down' : 'up';
+  if(m) tmMin = +m[1]; else if(/(\d+)-min cap/.test(txt)) tmMin = +txt.match(/(\d+)-min cap/)[1]; else if(/EMOM/.test(txt)) tmMin = 10;
+  $('tmTitle').textContent = it.e.replace(/^(WOD|Finisher): ?/, '') || 'Timer';
+  $('tm').hidden = false; tmRenderMode(); $('tmGo').focus();
+}
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const ds = b.dataset;
+  if(ds.v){ if(ds.v !== view || openS) nav(HASH[ds.v]); return; }
+  if(ds.open){ nav('s-' + ds.open); return; }
+  if(ds.w){ wSel = +ds.w; renderWeek(); return; }
+  if(ds.tick !== undefined && openS){
+    const k = skey(...openS), en = L(k), i = 'i' + ds.tick;
+    en.it[i] = {...(en.it[i] || {}), d: !(en.it[i] && en.it[i].d)};
+    const ss = sess(...openS);
+    if(ss.it.every((_, j) => en.it['i' + j] && en.it['i' + j].d) && !en.done){ en.done = true; toast(SHORT[openS[1]] + ' complete. Nice work.'); }
+    save(k); renderSession(true); renderHeader();
+    if(en.it[i].d){ const nx = $('ex' + (+ds.tick + 1)); if(nx){ const r = nx.getBoundingClientRect(); if(r.top > innerHeight * .7) nx.scrollIntoView({block:'center', behavior:'smooth'}); } }
+    return;
+  }
+  if(b.id === 'sFinish' && openS){
+    const k = skey(...openS), en = L(k); en.done = !en.done; save(k);
+    if(en.done){ const [w, s] = openS, n = doneIn(w); closeSession(); renderAll(); toast(n === 5 ? 'Week ' + w + ' done: 5 of 5!' : SHORT[s] + ' done. ' + n + ' of 5 this week.'); }
+    else renderSession(true);
+    return;
+  }
+  if(b.id === 'sBack'){ closeSession(); return; }
+  if(ds.timer !== undefined && openS){ tmItem = sess(...openS).it[+ds.timer]; nav(sessHash() + '-timer'); return; }
+  if(ds.qtick || ds.ftick){
+    const id = ds.qtick || ds.ftick, d = ds.qtick ? today0() : dSel, f = F(d);
+    f.t[id] = !f.t[id]; save('f' + dkey(d));
+    ds.qtick ? renderToday() : renderEat(); return;
+  }
+  if(ds.pick){ const [id, i] = ds.pick.split(':'); F(dSel).c[id] = +i; save('f' + dkey(dSel)); renderEat(); return; }
+  if(ds.batch){ const [id, i] = ds.batch.split(':'), w = wOfDate(dSel), k = 'bw' + w; batch[k] = {...bOf(w), [id]: +i}; save(k); renderEat(); return; }
+  if(b.id === 'dPrev' || b.id === 'dNext'){ dSel = new Date(dSel.getTime() + (b.id === 'dNext' ? 1 : -1) * DAY); dSel.setHours(0,0,0,0); renderEat(); return; }
+  if(b.id === 'copyList'){
+    const w = wOfDate(dSel), bb = bOf(w), Lr = LUNCH[bb.l], Dr = DINNER[bb.d];
+    const txt = ['Week ' + w + ' shopping list', '', 'Lunch: ' + Lr.n, ...Lr.ing.map(x => '- ' + x), '', 'Dinner: ' + Dr.n, ...Dr.ing.map(x => '- ' + x), '', STAPLES[0], ...STAPLES.slice(1).map(x => '- ' + x)].join('\n');
+    navigator.clipboard.writeText(txt).then(() => toast('Shopping list copied'), () => toast('Couldn’t copy on this device'));
+    return;
+  }
+  if(b.id === 'wtSave'){
+    const v = parseFloat($('wtIn').value); if(!(v > 30 && v < 250)){ toast('Enter your weight in kg'); return; }
+    const k = dkey(today0()); wts[k] = Math.round(v * 10) / 10; $('wtIn').value = ''; save('wt' + k); renderProg(); toast('Saved ' + wts[k] + 'kg'); return;
+  }
+  if(ds.mode){ tmMode = ds.mode; tmRenderMode(); return; }
+  if(ds.min){ tmMin = +ds.min; tmRenderMode(); return; }
+  if(b.id === 'tmGo'){
+    if(tmRun){ tmStop(); }
+    else { if(/end/.test($('tmD').className)) tmReset(); tmRun = true; tmT0 = Date.now(); tmInt = setInterval(tmTick, 200); $('tmGo').textContent = 'Pause'; beep(1); }
+    tmTick(); return;
+  }
+  if(b.id === 'tmReset'){ tmReset(); return; }
+  if(b.id === 'tmClose'){ back(sessHash()); return; }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if(t.dataset.log !== undefined && openS){ const k = skey(...openS), en = L(k), i = 'i' + t.dataset.log; en.it[i] = {...(en.it[i] || {}), l: t.value.slice(0, 200)}; later(k, 800); }
+  if(t.dataset.set){
+    const [a, n] = t.dataset.set.split(':'), v = parseFloat(t.value);
+    if(a === 'orm') S.orm[n] = v > 0 ? v : null; else if(v > 0) S[a] = v;
+    later('settings', 800);
+  }
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && e.target.dataset && e.target.dataset.log !== undefined) e.target.blur();
+  if(e.key === 'Enter' && e.target.id === 'wtIn') $('wtSave').click();
+  if(e.key === 'Escape'){ if(!$('tm').hidden) back(sessHash()); else if(openS) closeSession(); }
+});
+
+// ---------- start ----------
+lsLoad();
+route();
+$('sync').textContent = 'Saved on this phone';
+try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
+if('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+$('bkSave').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({app:'build-to-hyrox', v:2, at:new Date().toISOString(), S, logs, food, wts, batch}, null, 1)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'build-to-hyrox-backup-' + dkey(today0()) + '.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('Backup downloaded');
+});
+$('bkLoad').addEventListener('click', () => $('bkFile').click());
+$('bkFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const j = JSON.parse(await f.text());
+    if(j.app !== 'build-to-hyrox') throw 0;
+    S = {...S, ...j.S, orm:{...S.orm, ...(j.S && j.S.orm)}}; logs = j.logs || {}; food = j.food || {}; wts = j.wts || {}; batch = j.batch || {};
+    lsSave(); renderAll(); toast('Backup restored');
+  }catch(err){ toast('That file isn’t a Build to Hyrox backup'); }
+  e.target.value = '';
+});
+}
+</script>
+</body>
+</html>
